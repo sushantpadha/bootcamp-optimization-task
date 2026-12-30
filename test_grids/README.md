@@ -54,6 +54,6 @@ done
 The 32768 grids take ~25 hours each on the reference implementation.
 Run at most two concurrently (RAM budget: 2 × 2 GiB grid buffers on 16 GiB).
 
-Commit the `.expected.bin` files to the repo. Use Git LFS for the 32768 ones
-(~1 GiB each); the smaller sizes can be committed directly.
+Do not commit the `.bin` files, and do not use Git LFS. `.gitignore` excludes
+them; regenerate them locally with `generate.py`.
 
