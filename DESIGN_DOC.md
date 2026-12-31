@@ -6,7 +6,7 @@
 | Date                                      | `29/5/2026`              |
 | Final median time (10 runs, public_1)     | `101630.343 ms`          |
 | Reference median time (10 runs, public_1) | `~ 122400000 ms`         |
-| Speedup                                   | `~ 1250 ×`               |
+| Speedup                                   | `~ 1200 ×`               |
 
 ---
 

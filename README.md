@@ -1,12 +1,19 @@
 # Monster Spawning Grid
 
-Run as:
-```
-bash src/build.sh  # Compile
-./spawn_sim <test_grid_input> <output> <gens: default 10K> # Run
+My C++ entry for the Jump Trading and TinkerTanker bootcamp performance challenge. It uses ARM NEON and threads to simulate 10,000 generations of a cellular automaton.
+
+[Read the design doc](DESIGN_DOC.md) for the SIMD and threading choices and the benchmark results.
+
+To try it, use an ARM64 machine with NEON, `g++-14`, and Python 3.
+
+```sh
+bash src/build.sh
+python3 smoke_test.py
 ```
 
-Design doc is [here](./DESIGN_DOC.md).
+See [test grids](test_grids/README.md) to generate larger inputs. Run `./spawn_sim input.bin output.bin` to simulate the default 10,000 generations.
+
+The assignment rules follow.
 
 ---
 
@@ -113,56 +120,9 @@ For maximum learning, use AI as an implementer, not a thinker. The most effectiv
    - What you would do with another week
 3. **Your benchmark methodology**: how you measured, what you controlled for, what your variance looked like.
 
-## Provided Materials
+## Repository files
 
-```
-spawn-grid/
-├── README.md                  # This file
-├── reference/
-│   ├── spawn_sim.cpp          # Reference implementation (correctness oracle)
-│   └── build.sh               # Build script (copy and modify for your submission)
-├── harness/
-│   ├── run.sh                 # Test harness — use this to self-grade
-│   └── verify.py              # Output verification script
-├── test_grids/
-│   ├── public_1_random_low_512.bin         # ~5% adults, random
-│   ├── public_1_random_low_512.expected.bin
-│   ├── public_1_random_low_2048.bin
-│   ├── public_1_random_low_2048.expected.bin
-│   ├── public_1_random_low_8192.bin
-│   ├── public_1_random_low_8192.expected.bin
-│   ├── public_1_random_low_32768.bin
-│   ├── public_1_random_low_32768.expected.bin
-│   ├── public_2_random_high_{512,2048,8192,32768}.bin   # ~50% adults, random
-│   ├── public_2_random_high_{512,2048,8192,32768}.expected.bin
-│   ├── public_3_structured_{512,2048,8192,32768}.bin    # Repeating block pattern
-│   ├── public_3_structured_{512,2048,8192,32768}.expected.bin
-│   ├── public_4_sparse_clusters_{512,2048,8192,32768}.bin   # Dense clusters in sparse field
-│   ├── public_4_sparse_clusters_{512,2048,8192,32768}.expected.bin
-│   ├── public_5_boundary_stress_{512,2048,8192,32768}.bin   # Patterns at toroidal boundaries
-│   └── public_5_boundary_stress_{512,2048,8192,32768}.expected.bin
-├── design_doc_template.md     # Template for your write-up
-└── DEV_ENVIRONMENT.md         # How to access your c8g.2xlarge instance
-```
-
-## Quick Start
-
-Build the reference implementation:
-
-```bash
-bash reference/build.sh
-```
-
-Run the reference on a test grid:
-
-```bash
-./spawn_sim test_grids/public_1_random_low_2048.bin /tmp/my_output.bin
-```
-
-Self-grade against expected output (10 runs):
-
-```bash
-bash harness/run.sh -n 10 ./spawn_sim \
-    test_grids/public_1_random_low_2048.bin \
-    test_grids/public_1_random_low_2048.expected.bin
-```
+- [Test grids](test_grids/README.md) explains how to generate inputs and expected outputs. The binaries are generated locally.
+- [Dev environment](DEV_ENVIRONMENT.md) describes the Graviton4 setup used during the challenge.
+- [Verification script](harness/verify.py) compares an output grid to the reference.
+- [Reference simulator](reference/spawn_sim.cpp) is the correctness oracle. Build it with `OUTPUT=spawn_sim_ref bash reference/build.sh` to keep it alongside the optimized executable.
